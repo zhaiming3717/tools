@@ -42,7 +42,7 @@ h1{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0;font-weight:7
 .interview-item.active:before{width:7px;height:7px;background:var(--accent)}
 .interview-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:13px;font-weight:630}
 .interview-item small{color:#8a94a2;font-size:10px;white-space:nowrap}
-.delete-record{width:29px;height:30px;flex:none;border:1px solid transparent;border-radius:8px;background:transparent;color:#9aa3af;font-size:19px;line-height:1;display:grid;place-items:center;opacity:.72;transition:background .15s,color .15s,opacity .15s}
+.delete-record{width:29px;height:30px;flex:none;border:1px solid transparent;border-radius:8px;background:transparent;color:#9aa3af;display:grid;place-items:center;opacity:.72;transition:background .15s,color .15s,opacity .15s}
 .interview-row:hover .delete-record,.delete-record:focus-visible{opacity:1}
 .delete-record:hover{background:#fff1f0;border-color:#fee4e2;color:#c43227}
 .progress-wrap{border-top:1px solid var(--line);padding:14px 7px 2px;margin-top:4px}
@@ -52,6 +52,11 @@ h1{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0;font-weight:7
 .content-card{padding:20px 22px}
 .card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
 .card-heading h2{font-size:15px;font-weight:750;margin:0}
+.save-status{display:inline-flex;align-items:center;gap:6px;color:#21845a;font-size:11px;font-weight:650;white-space:nowrap}
+.save-dot{width:6px;height:6px;border-radius:50%;background:#2aa56f;display:inline-block}
+.question-main{cursor:pointer}
+.question-main:hover .qtext{color:var(--accent)}
+
 .card-kicker{font-size:10px;color:#9aa3af;letter-spacing:.08em;font-weight:750;margin-bottom:3px}
 .meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
 .field{min-width:0}.field label{display:block;font-size:12px;font-weight:680;color:#5e6978;margin-bottom:6px}
@@ -105,7 +110,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 <header class="topbar"><div class="brand"><div class="brand-mark">访</div><h1>客户真实需求访谈表</h1></div>
 <div class="header-actions"><button class="btn" id="exportMd">导出 Markdown</button><button class="btn" id="exportJson">导出 JSON</button><button class="btn" onclick="window.print()">打印 / PDF</button></div></header>
 <div class="workspace"><aside class="panel sidebar"><div class="side-head"><div class="side-title"><h2>访谈记录</h2><span class="record-total" id="recordCount">1 份</span></div><button class="btn primary new-record-btn" id="newInterviewSidebar">＋ 新建访谈</button></div><div id="interviewList" class="interview-list"></div><div class="progress-wrap"><div class="progress-label"><span>核心问题完成度</span><strong id="progressText">0 / 16 题</strong></div></div></aside>
-<main class="main-column"><section class="panel content-card"><div class="card-heading"><div><div class="card-kicker">INTERVIEW DETAILS</div><h2>访谈信息</h2></div></div><div class="meta-grid">
+<main class="main-column"><section class="panel content-card"><div class="card-heading"><div><div class="card-kicker">INTERVIEW DETAILS</div><h2>访谈信息</h2></div><span class="save-status" id="saveStatus"><span class="save-dot"></span>已保存</span></div><div class="meta-grid">
 <div class="field"><label for="person">访谈对象 / 用户代号</label><input id="person" placeholder="例如：电商美工 A"></div><div class="field"><label for="date">访谈日期</label><input id="date" type="date"></div>
 <div class="field"><label for="role">职业 / 用户类型</label><input id="role" placeholder="例如：电商图片编辑"></div><div class="field"><label for="topic">研究的问题 / 场景</label><input id="topic" placeholder="例如：批量处理商品图片"></div></div>
 </section><div id="sections" class="section-list"></div>
@@ -143,33 +148,43 @@ const SECTIONS=[
 const KEY="customerDiscoveryInterviews_v2";
 let db=loadDB(),currentId=db.currentId;
 function $(id){return document.getElementById(id)}function uid(){return"i_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function blank(){return{id:uid(),person:"",date:new Date().toISOString().slice(0,10),role:"",topic:"",answers:{},followAnswers:{},done:{},rawNotes:"",insights:"",updatedAt:Date.now()}}
-function loadDB(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d?.items?.length)return d}catch(e){}let x=blank();return{items:[x],currentId:x.id}}
+function blank(recordName="访谈 1"){return{id:uid(),recordName,person:"",date:new Date().toISOString().slice(0,10),role:"",topic:"",answers:{},followAnswers:{},done:{},rawNotes:"",insights:"",updatedAt:Date.now()}}
+function loadDB(){
+try{
+let d=JSON.parse(localStorage.getItem(KEY));
+if(d?.items?.length){
+d.items.forEach((x,i)=>{if(!x.recordName)x.recordName="访谈 "+(i+1)});
+return d;
+}
+}catch(e){}
+let x=blank("访谈 1");return{items:[x],currentId:x.id}
+}
 function cur(){return db.items.find(x=>x.id===currentId)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function persist(){db.currentId=currentId;localStorage.setItem(KEY,JSON.stringify(db));renderList();progress()}
+function persist(){db.currentId=currentId;localStorage.setItem(KEY,JSON.stringify(db));$("saveStatus").innerHTML='<span class="save-dot"></span>已保存';renderList();progress()}
 function renderList(){
 $("recordCount").textContent=db.items.length+" 份";
-$("interviewList").innerHTML=db.items.map(x=>`<div class="interview-row">
-<button class="interview-item ${x.id===currentId?"active":""}" data-select="${x.id}" aria-current="${x.id===currentId?"true":"false"}"><span>${esc(x.person||"未命名访谈")}</span><small>${esc(x.date||"未设日期")}</small></button>
-<button class="delete-record" data-delete="${x.id}" aria-label="删除访谈：${esc(x.person||"未命名访谈")}" title="删除这份访谈">×</button>
+$("interviewList").innerHTML=db.items.map((x,i)=>`<div class="interview-row">
+<button class="interview-item ${x.id===currentId?"active":""}" data-select="${x.id}" aria-current="${x.id===currentId?"true":"false"}"><span>${esc(x.person||x.recordName||("访谈 "+(i+1)))}</span><small>${esc(x.date||"未设日期")}</small></button>
+<button class="delete-record" data-delete="${x.id}" aria-label="删除访谈：${esc(x.person||x.recordName||("访谈 "+(i+1)))}" title="删除访谈"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button>
 </div>`).join("");
 document.querySelectorAll("[data-select]").forEach(b=>b.onclick=()=>switchTo(b.dataset.select));
 document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>del(b.dataset.delete));
 }
-function renderSections(){$("sections").innerHTML=SECTIONS.map((s,si)=>`<section class="section"><div class="section-head" data-toggle="${si}" role="button" tabindex="0" aria-expanded="true"><span class="section-num">${String(si+1).padStart(2,"0")}</span><div class="section-heading"><h2>${s.title}</h2><p>${s.goal}</p></div><span class="section-count" id="count-${si}"></span><span class="chevron">⌄</span></div><div class="section-body " id="body-${si}">${s.questions.map((o,qi)=>{let k=si+"_"+qi;return`<div class="question"><div class="qtop"><input type="checkbox" data-done="${k}" aria-label="标记核心问题完成"><div class="question-main"><label class="qtext" data-label="${k}">${o.q}</label><span class="core-tag">核心问题</span></div></div><textarea class="answer" data-answer="${k}" rows="2" placeholder="记录用户的回答或原话……"></textarea>${o.f?.length?`<details class="followups" open><summary>可选追问 <span class="follow-count">${o.f.length} 个</span></summary>${o.f.map((f,fi)=>{let fk=k+"_"+fi;return`<div class="follow-item"><div class="follow-q">${f}</div><textarea data-follow="${fk}" rows="1" placeholder="记录追问结果……"></textarea></div>`}).join("")}</details>`:""}</div>`}).join("")}</div></section>`).join("");
+function renderSections(){$("sections").innerHTML=SECTIONS.map((s,si)=>`<section class="section"><div class="section-head" data-toggle="${si}" role="button" tabindex="0" aria-expanded="true"><span class="section-num">${String(si+1).padStart(2,"0")}</span><div class="section-heading"><h2>${s.title}</h2><p>${s.goal}</p></div><span class="section-count" id="count-${si}"></span><span class="chevron">⌄</span></div><div class="section-body " id="body-${si}">${s.questions.map((o,qi)=>{let k=si+"_"+qi;return`<div class="question"><div class="qtop"><input type="checkbox" id="done-${k}" data-done="${k}" aria-label="标记核心问题完成"><label class="question-main" for="done-${k}"><span class="qtext" data-label="${k}">${o.q}</span><span class="core-tag">核心问题</span></label></div><textarea class="answer" data-answer="${k}" rows="2" placeholder="记录用户的回答或原话……"></textarea>${o.f?.length?`<details class="followups"><summary>可选追问 <span class="follow-count">${o.f.length} 个</span></summary>${o.f.map((f,fi)=>{let fk=k+"_"+fi;return`<div class="follow-item"><div class="follow-q">${f}</div><textarea data-follow="${fk}" rows="1" placeholder="记录追问结果……"></textarea></div>`}).join("")}</details>`:""}</div>`}).join("")}</div></section>`).join("");
 document.querySelectorAll("[data-toggle]").forEach(h=>{const toggle=()=>{let b=$("body-"+h.dataset.toggle),closed=b.classList.toggle("hidden");h.querySelector(".chevron").textContent=closed?"›":"⌄";h.setAttribute("aria-expanded",String(!closed))};h.onclick=toggle;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}}});
 document.querySelectorAll("[data-done]").forEach(c=>c.onchange=()=>{let k=c.dataset.done;cur().done[k]=c.checked;document.querySelector(`[data-label="${k}"]`).classList.toggle("done",c.checked);persist()});
 document.querySelectorAll("[data-answer]").forEach(t=>t.oninput=()=>{cur().answers[t.dataset.answer]=t.value;persist()});
 document.querySelectorAll("[data-follow]").forEach(t=>t.oninput=()=>{cur().followAnswers[t.dataset.follow]=t.value;persist()})}
-function fill(){let x=cur();["person","date","role","topic","rawNotes","insights"].forEach(k=>$(k).value=x[k]||"");document.querySelectorAll("[data-answer]").forEach(t=>t.value=x.answers[t.dataset.answer]||"");document.querySelectorAll("[data-follow]").forEach(t=>t.value=x.followAnswers[t.dataset.follow]||"");document.querySelectorAll("[data-done]").forEach(c=>{c.checked=!!x.done[c.dataset.done];document.querySelector(`[data-label="${c.dataset.done}"]`).classList.toggle("done",c.checked)});document.querySelectorAll(".section-body").forEach(b=>b.classList.remove("hidden"));document.querySelectorAll("[data-toggle]").forEach(h=>{h.querySelector(".chevron").textContent="⌄";h.setAttribute("aria-expanded","true")});document.querySelectorAll(".followups").forEach(d=>d.open=true);renderList();progress()}
+function fill(){let x=cur();["person","date","role","topic","rawNotes","insights"].forEach(k=>$(k).value=x[k]||"");document.querySelectorAll("[data-answer]").forEach(t=>t.value=x.answers[t.dataset.answer]||"");document.querySelectorAll("[data-follow]").forEach(t=>t.value=x.followAnswers[t.dataset.follow]||"");document.querySelectorAll("[data-done]").forEach(c=>{c.checked=!!x.done[c.dataset.done];document.querySelector(`[data-label="${c.dataset.done}"]`).classList.toggle("done",c.checked)});document.querySelectorAll(".section-body").forEach(b=>b.classList.remove("hidden"));document.querySelectorAll("[data-toggle]").forEach(h=>{h.querySelector(".chevron").textContent="⌄";h.setAttribute("aria-expanded","true")});document.querySelectorAll(".followups").forEach(d=>d.open=false);renderList();progress()}
 function collect(){let x=cur();["person","date","role","topic","rawNotes","insights"].forEach(k=>x[k]=$(k).value);x.updatedAt=Date.now()}
 function switchTo(id){collect();persist();currentId=id;fill()}
-function create(){collect();persist();let x=blank();db.items.unshift(x);currentId=x.id;persist();fill();$("person").focus()}
+function nextRecordName(){const names=new Set(db.items.map(x=>x.recordName).filter(Boolean));let n=1;while(names.has("访谈 "+n))n++;return "访谈 "+n}
+function create(){collect();persist();let x=blank(nextRecordName());db.items.unshift(x);currentId=x.id;persist();fill();$("person").focus()}
 function progress(){let x=cur();if(!x)return;let total=SECTIONS.reduce((a,s)=>a+s.questions.length,0),done=Object.values(x.done).filter(Boolean).length;$("progressText").textContent=done+" / "+total+" 题";SECTIONS.forEach((s,i)=>{$("count-"+i).textContent=s.questions.filter((q,j)=>x.done[i+"_"+j]).length+"/"+s.questions.length+" 个核心问题"})}
 function del(id){
 const target=db.items.find(x=>x.id===id);if(!target)return;
-const label=target.person||"未命名访谈";
+const label=target.person||target.recordName||"未命名访谈";
 if(!confirm("确定删除「"+label+"」这份访谈记录？此操作无法撤销。"))return;
 collect();
 db.items=db.items.filter(x=>x.id!==id);
