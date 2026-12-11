@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户真实需求访谈表</title>
+<style>
+:root{
+  --bg:#f4f6f9;--surface:#fff;--surface-soft:#f8f9fc;--ink:#182230;--muted:#778292;
+  --line:#e6eaf0;--line-strong:#d8dee8;--accent:#315efb;--accent-dark:#244bd6;
+  --accent-soft:#eef2ff;--green:#16845b;--danger:#b54747;
+  --shadow:0 2px 8px rgba(24,34,48,.035),0 12px 32px rgba(24,34,48,.045);
+  --radius:15px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{width:min(1360px,100% - 48px);margin:0 auto;padding:28px 0 56px}
+.topbar{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px 0;margin-bottom:24px;background:rgba(244,246,249,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,226,235,.85)}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#456cff,#294fdf);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800;box-shadow:0 5px 12px rgba(49,94,251,.2);flex:none}
+h1{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0;font-weight:760}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:#3d4755;font-size:13px;font-weight:650;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{background:#f8faff;border-color:#c7d2e4}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 8px rgba(49,94,251,.16)}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.danger{color:var(--danger);background:transparent;border-color:transparent}.btn.danger:hover{background:#fff4f3;border-color:#f3d8d5}
+.workspace{display:grid;grid-template-columns:264px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.sidebar{padding:17px 13px 15px;position:sticky;top:86px;align-self:start;max-height:calc(100vh - 102px);display:flex;flex-direction:column;overflow:hidden}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 5px 13px}
+.side-title{display:flex;align-items:center;gap:8px;min-width:0}
+.side-head h2{font-size:14px;font-weight:750;margin:0;letter-spacing:.01em;white-space:nowrap}
+.record-total{font-size:11px;color:var(--muted);background:#f0f2f6;border-radius:20px;padding:3px 8px;white-space:nowrap}
+.new-record-btn{padding:7px 9px;font-size:11px;white-space:nowrap;border-radius:8px}
+.interview-list{display:grid;gap:5px;flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 10px}
+.interview-row{display:flex;align-items:center;gap:3px;min-width:0}
+.interview-item{position:relative;display:flex;align-items:center;gap:9px;flex:1;min-width:0;min-height:44px;padding:8px 7px 8px 12px;text-align:left;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);transition:background .15s,border-color .15s}
+.interview-item:before{content:"";width:6px;height:6px;border-radius:50%;background:#c5ccd6;flex:none}
+.interview-item:hover{background:#f7f8fb}
+.interview-item.active{background:var(--accent-soft);border-color:#dce4ff;color:#2345ba}
+.interview-item.active:before{width:7px;height:7px;background:var(--accent)}
+.interview-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:13px;font-weight:630}
+.interview-item small{color:#8a94a2;font-size:10px;white-space:nowrap}
+.delete-record{width:29px;height:30px;flex:none;border:1px solid transparent;border-radius:8px;background:transparent;color:#9aa3af;font-size:19px;line-height:1;display:grid;place-items:center;opacity:.72;transition:background .15s,color .15s,opacity .15s}
+.interview-row:hover .delete-record,.delete-record:focus-visible{opacity:1}
+.delete-record:hover{background:#fff1f0;border-color:#fee4e2;color:#c43227}
+.progress-wrap{border-top:1px solid var(--line);padding:14px 7px 2px;margin-top:4px}
+.progress-label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}
+.progress-label strong{color:var(--ink);font-size:13px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.main-column{min-width:0;display:grid;gap:14px}
+.content-card{padding:20px 22px}
+.card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.card-heading h2{font-size:15px;font-weight:750;margin:0}
+.card-kicker{font-size:10px;color:#9aa3af;letter-spacing:.08em;font-weight:750;margin-bottom:3px}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
+.field{min-width:0}.field label{display:block;font-size:12px;font-weight:680;color:#5e6978;margin-bottom:6px}
+.field input,.field textarea,.answer,.follow-item textarea{width:100%;border:1px solid var(--line-strong);border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.field input{height:41px;font-size:13px}.field input::placeholder,.field textarea::placeholder,.answer::placeholder,.follow-item textarea::placeholder{color:#a9b1bd}
+.field input:focus,.field textarea:focus,.answer:focus,.follow-item textarea:focus{border-color:#9aafff;box-shadow:0 0 0 3px rgba(49,94,251,.09)}
+.section-list{display:grid;gap:10px}
+.section{background:var(--surface);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.section:has(.section-body:not(.hidden)){border-color:#d9e1f2;box-shadow:0 4px 15px rgba(24,34,48,.035)}
+.section-head{width:100%;min-height:75px;padding:13px 17px;display:flex;align-items:center;gap:13px;background:#fff;cursor:pointer;user-select:none;transition:background .15s}
+.section-head:hover{background:#fbfcff}
+.section-num{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:#f0f3f8;color:#687487;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.section:has(.section-body:not(.hidden)) .section-num{background:var(--accent-soft);color:var(--accent)}
+.section-heading{min-width:0;flex:1}.section-head h2{font-size:14px;line-height:1.35;font-weight:750;margin:0;color:#253041}
+.section-head p{font-size:11px;line-height:1.45;color:#8993a1;margin:4px 0 0}
+.section-count{font-size:11px;color:#7f8998;background:#f4f6f9;border:1px solid #edf0f4;padding:4px 8px;border-radius:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chevron{font-size:18px;color:#8993a1;line-height:1;transition:transform .18s;width:17px;text-align:center}
+.section-body{padding:0 18px 8px 64px;border-top:1px solid #f0f2f6}
+.question{padding:17px 0 16px;border-bottom:1px solid #eff1f5}
+.question:last-child{border-bottom:0}
+.qtop{display:flex;align-items:flex-start;gap:11px}
+.qtop input{appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:none;margin:3px 0 0;border:1.5px solid #c5ccd7;border-radius:5px;background:#fff;cursor:pointer;position:relative;transition:all .15s}
+.qtop input:checked{background:var(--green);border-color:var(--green)}
+.qtop input:checked:after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.question-main{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.qtext{font-size:13px;line-height:1.65;font-weight:680;color:#263243;flex:1;min-width:180px}
+.qtext.done{color:#98a1ad;text-decoration:line-through;text-decoration-thickness:1px}
+.core-tag{font-size:10px;font-weight:650;color:#8c96a4;background:#f5f6f8;padding:2px 6px;border-radius:5px;white-space:nowrap;margin-top:1px}
+.answer{display:block;margin:9px 0 0 28px;width:calc(100% - 28px);min-height:62px;resize:vertical;font-size:12px;line-height:1.6;background:#fcfdff}
+.followups{margin:10px 0 0 28px;padding:0 10px;border:1px solid #edf0f4;border-radius:9px;background:#fafbfc}
+.followups summary{list-style:none;display:flex;align-items:center;gap:7px;padding:8px 1px;color:#687486;font-size:11px;font-weight:680;cursor:pointer}
+.followups summary::-webkit-details-marker{display:none}.followups summary:before{content:"＋";font-size:13px;color:#71809a}.followups[open] summary:before{content:"−"}
+.follow-count{color:#9aa3af;font-weight:500}
+.follow-item{padding:4px 0 9px}.follow-q{font-size:11px;line-height:1.5;color:#647083;margin:0 0 5px}
+.follow-item textarea{min-height:43px;resize:vertical;font-size:11px;line-height:1.5;padding:8px 9px;background:#fff}
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.notes-card{padding:17px 18px}.notes-card .field textarea{display:block;min-height:130px;resize:vertical;font-size:12px;line-height:1.65}
+.notes-card .field label{font-size:13px;color:#364253;margin-bottom:9px}
+.bottom{display:flex;justify-content:flex-end;padding:1px 2px 0}
+.hidden{display:none!important}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid rgba(49,94,251,.2);outline-offset:2px}
+
+.back-to-top{position:fixed;right:28px;bottom:26px;z-index:120;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:27px;font-weight:500;line-height:1;box-shadow:0 8px 22px rgba(49,94,251,.28);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .15s}
+.back-to-top:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+@media(max-width:950px){.app{width:min(100% - 32px,760px);padding-top:20px}.topbar{align-items:flex-start;flex-direction:column;gap:15px}.header-actions{justify-content:flex-start}.workspace{grid-template-columns:1fr}.sidebar{position:static;top:auto;max-height:none;display:block;overflow:visible}.interview-list{max-height:190px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.progress-wrap{padding-top:11px}.main-column{gap:11px}}
+@media(max-width:600px){.back-to-top{right:16px;bottom:18px;width:44px;height:44px;font-size:25px}}@media(max-width:600px){.app{width:calc(100% - 22px);padding:15px 0 35px}.brand-mark{width:38px;height:38px;border-radius:11px}h1{font-size:20px}.header-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.header-actions .btn{width:100%}.header-actions .primary{grid-column:1/-1;grid-row:1}.workspace{gap:12px}.sidebar{padding:13px 10px}.side-head{align-items:center}.new-record-btn{padding:7px 8px}.interview-list{grid-template-columns:1fr 1fr}.interview-item{gap:6px;padding-left:8px}.interview-item small{font-size:9px}.delete-record{width:26px;height:29px}.content-card{padding:16px 14px}.meta-grid{grid-template-columns:1fr;gap:11px}.section-head{min-height:68px;padding:11px 12px;gap:9px}.section-num{width:30px;height:30px}.section-head p{font-size:10px}.section-count{font-size:10px;padding:3px 6px}.section-body{padding:0 12px 5px}.question{padding:14px 0}.qtext{min-width:0}.answer,.followups{margin-left:28px;width:calc(100% - 28px)}.notes-grid{grid-template-columns:1fr;gap:11px}.notes-card{padding:14px}.notes-card .field textarea{min-height:105px}}
+@media print{.back-to-top{display:none!important}body{background:#fff}.app{width:100%;padding:0}.topbar,.sidebar,.header-actions,.bottom{display:none!important}.workspace{display:block}.main-column{display:block}.panel,.section{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.content-card,.notes-card{padding:12px}.section{margin:8px 0}.section-body,.hidden{display:block!important}.section-head{min-height:auto}.followups{background:#fff}.answer,.follow-item textarea{background:#fff}.notes-grid{margin-top:10px}}
+</style></head>
+<body><div class="app">
+<header class="topbar"><div class="brand"><div class="brand-mark">访</div><h1>客户真实需求访谈表</h1></div>
+<div class="header-actions"><button class="btn" id="exportMd">导出 Markdown</button><button class="btn" id="exportJson">导出 JSON</button><button class="btn" onclick="window.print()">打印 / PDF</button></div></header>
+<div class="workspace"><aside class="panel sidebar"><div class="side-head"><div class="side-title"><h2>访谈记录</h2><span class="record-total" id="recordCount">1 份</span></div><button class="btn primary new-record-btn" id="newInterviewSidebar">＋ 新建访谈</button></div><div id="interviewList" class="interview-list"></div><div class="progress-wrap"><div class="progress-label"><span>核心问题完成度</span><strong id="progressText">0 / 16 题</strong></div></div></aside>
+<main class="main-column"><section class="panel content-card"><div class="card-heading"><div><div class="card-kicker">INTERVIEW DETAILS</div><h2>访谈信息</h2></div></div><div class="meta-grid">
+<div class="field"><label for="person">访谈对象 / 用户代号</label><input id="person" placeholder="例如：电商美工 A"></div><div class="field"><label for="date">访谈日期</label><input id="date" type="date"></div>
+<div class="field"><label for="role">职业 / 用户类型</label><input id="role" placeholder="例如：电商图片编辑"></div><div class="field"><label for="topic">研究的问题 / 场景</label><input id="topic" placeholder="例如：批量处理商品图片"></div></div>
+</section><div id="sections" class="section-list"></div>
+<div class="notes-grid"><section class="panel notes-card"><div class="field"><label for="rawNotes">整体访谈记录 / 用户原话 / 观察</label><textarea id="rawNotes" placeholder="记录关键原话、具体案例、工具名称、时间和金额……"></textarea></div></section>
+<section class="panel notes-card"><div class="field"><label for="insights">访谈后的初步判断</label><textarea id="insights" placeholder="反复出现的模式是什么？哪些是事实，哪些仍是假设？下一步需要验证什么？"></textarea></div></section></div>
+</main></div></div>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="回到顶部" title="回到顶部" tabindex="-1">↑</button>
+<script>
+const SECTIONS=[
+{title:"第一部分：了解用户背景",goal:"确认用户是否处于目标场景，了解其工作任务。",questions:[
+{q:"你目前主要负责什么工作？日常有哪些任务需要反复处理？",f:["这些任务中，哪一项与你今天讨论的场景最相关？","这项任务通常由你独立完成，还是和其他人协作？"]},
+{q:"你通常多久会做一次这类任务？",f:["最近一次是什么时候？","忙的时候和不忙的时候，频率会有变化吗？"]}]},
+{title:"第二部分：还原真实问题",goal:"从最近一次具体经历切入，弄清问题如何发生。",questions:[
+{q:"请回忆最近一次遇到这个问题的经历：当时是什么情况，为什么需要处理？",f:["当时具体发生了什么？","是什么触发了这项任务？","当时你最想完成的结果是什么？"]},
+{q:"从开始处理到完成，整个过程是怎样的？最麻烦或最耗时的是哪一步？",f:["这一步为什么麻烦？","有没有出错、返工或等待？能举个具体例子吗？"]},
+{q:"这类问题通常多久发生一次？",f:["一次会涉及多少任务、文件或客户？","这种频率是一直如此，还是最近才出现？"]}]},
+{title:"第三部分：了解现有解决方案",goal:"弄清用户现在怎么做、为什么这样做，以及方案的不足。",questions:[
+{q:"上次遇到这个问题时，你具体是怎么解决的？用了哪些工具或服务？",f:["能按步骤讲一遍吗？","为什么选择这些工具或方法？","还有尝试过其他办法吗？"]},
+{q:"你现在的解决办法，哪些地方还不理想？",f:["具体卡在哪一步？","有没有需要手动处理、绕路或反复操作的地方？","你曾经为了改善它做过什么？"]},
+{q:"如果现有工具或方法无法使用，你会怎么完成这项任务？",f:["有没有备用办法？","备用办法会增加哪些麻烦或成本？"]}]},
+{title:"第四部分：衡量问题成本",goal:"了解问题造成的实际时间、金钱、效率和业务影响。",questions:[
+{q:"一次处理通常要花多长时间？一个月累计大约要花多少时间？",f:["这个估算是根据实际经历，还是大致感觉？","哪些步骤占用的时间最多？"]},
+{q:"到目前为止，你为解决这个问题实际花过哪些钱？",f:["买过哪些软件、服务或外包？","大概花了多少钱？是一次性还是持续支出？"]},
+{q:"这个问题已经造成过什么实际影响或损失？",f:["有没有耽误交付、影响收入、降低效率或造成返工？","最近一次影响是什么？结果有多严重？"]}]},
+{title:"第五部分：了解购买与使用行为",goal:"寻找真实付费、选择和持续使用的证据。",questions:[
+{q:"你过去购买或订阅过哪些工具、服务来解决这类问题？",f:["当时买的是什么？价格是多少？","是谁决定购买的？","为什么最终选择它，而不是其他方案？"]},
+{q:"购买前你最在意什么？当时有没有犹豫或担心的地方？",f:["最后是什么让你决定购买或放弃？","如果没有购买，真正的原因是什么？"]},
+{q:"有没有买过后来很少用、停用或退订的工具？为什么？",f:["它在哪些方面没有达到预期？","后来你改用什么办法？"]}]},
+{title:"第六部分：发现未满足的需求",goal:"从现有方案的缺口和用户已采取的行动中寻找机会。",questions:[
+{q:"目前的解决办法，还有哪些重要事情做不到或做得不好？",f:["你最希望改善的是哪一步？","这个缺口出现时，你现在怎么应对？"]},
+{q:"为了弥补这些不足，你自己做过哪些尝试？",f:["例如自己写脚本、拼接工具、找人帮忙或改变流程？","这些尝试花了多少时间或钱？效果如何？"]},
+{q:"如果这个问题能得到更好的解决，对你的工作会带来什么具体改变？",f:["最先能看到的实际结果是什么？","这会节省时间、减少成本、增加收入，还是降低风险？"]}]}
+];
+const KEY="customerDiscoveryInterviews_v2";
+let db=loadDB(),currentId=db.currentId;
+function $(id){return document.getElementById(id)}function uid(){return"i_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function blank(){return{id:uid(),person:"",date:new Date().toISOString().slice(0,10),role:"",topic:"",answers:{},followAnswers:{},done:{},rawNotes:"",insights:"",updatedAt:Date.now()}}
+function loadDB(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d?.items?.length)return d}catch(e){}let x=blank();return{items:[x],currentId:x.id}}
+function cur(){return db.items.find(x=>x.id===currentId)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function persist(){db.currentId=currentId;localStorage.setItem(KEY,JSON.stringify(db));renderList();progress()}
+function renderList(){
+$("recordCount").textContent=db.items.length+" 份";
+$("interviewList").innerHTML=db.items.map(x=>`<div class="interview-row">
+<button class="interview-item ${x.id===currentId?"active":""}" data-select="${x.id}" aria-current="${x.id===currentId?"true":"false"}"><span>${esc(x.person||"未命名访谈")}</span><small>${esc(x.date||"未设日期")}</small></button>
+<button class="delete-record" data-delete="${x.id}" aria-label="删除访谈：${esc(x.person||"未命名访谈")}" title="删除这份访谈">×</button>
+</div>`).join("");
+document.querySelectorAll("[data-select]").forEach(b=>b.onclick=()=>switchTo(b.dataset.select));
+document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>del(b.dataset.delete));
+}
+function renderSections(){$("sections").innerHTML=SECTIONS.map((s,si)=>`<section class="section"><div class="section-head" data-toggle="${si}" role="button" tabindex="0" aria-expanded="true"><span class="section-num">${String(si+1).padStart(2,"0")}</span><div class="section-heading"><h2>${s.title}</h2><p>${s.goal}</p></div><span class="section-count" id="count-${si}"></span><span class="chevron">⌄</span></div><div class="section-body " id="body-${si}">${s.questions.map((o,qi)=>{let k=si+"_"+qi;return`<div class="question"><div class="qtop"><input type="checkbox" data-done="${k}" aria-label="标记核心问题完成"><div class="question-main"><label class="qtext" data-label="${k}">${o.q}</label><span class="core-tag">核心问题</span></div></div><textarea class="answer" data-answer="${k}" rows="2" placeholder="记录用户的回答或原话……"></textarea>${o.f?.length?`<details class="followups" open><summary>可选追问 <span class="follow-count">${o.f.length} 个</span></summary>${o.f.map((f,fi)=>{let fk=k+"_"+fi;return`<div class="follow-item"><div class="follow-q">${f}</div><textarea data-follow="${fk}" rows="1" placeholder="记录追问结果……"></textarea></div>`}).join("")}</details>`:""}</div>`}).join("")}</div></section>`).join("");
+document.querySelectorAll("[data-toggle]").forEach(h=>{const toggle=()=>{let b=$("body-"+h.dataset.toggle),closed=b.classList.toggle("hidden");h.querySelector(".chevron").textContent=closed?"›":"⌄";h.setAttribute("aria-expanded",String(!closed))};h.onclick=toggle;h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}}});
+document.querySelectorAll("[data-done]").forEach(c=>c.onchange=()=>{let k=c.dataset.done;cur().done[k]=c.checked;document.querySelector(`[data-label="${k}"]`).classList.toggle("done",c.checked);persist()});
+document.querySelectorAll("[data-answer]").forEach(t=>t.oninput=()=>{cur().answers[t.dataset.answer]=t.value;persist()});
+document.querySelectorAll("[data-follow]").forEach(t=>t.oninput=()=>{cur().followAnswers[t.dataset.follow]=t.value;persist()})}
+function fill(){let x=cur();["person","date","role","topic","rawNotes","insights"].forEach(k=>$(k).value=x[k]||"");document.querySelectorAll("[data-answer]").forEach(t=>t.value=x.answers[t.dataset.answer]||"");document.querySelectorAll("[data-follow]").forEach(t=>t.value=x.followAnswers[t.dataset.follow]||"");document.querySelectorAll("[data-done]").forEach(c=>{c.checked=!!x.done[c.dataset.done];document.querySelector(`[data-label="${c.dataset.done}"]`).classList.toggle("done",c.checked)});document.querySelectorAll(".section-body").forEach(b=>b.classList.remove("hidden"));document.querySelectorAll("[data-toggle]").forEach(h=>{h.querySelector(".chevron").textContent="⌄";h.setAttribute("aria-expanded","true")});document.querySelectorAll(".followups").forEach(d=>d.open=true);renderList();progress()}
+function collect(){let x=cur();["person","date","role","topic","rawNotes","insights"].forEach(k=>x[k]=$(k).value);x.updatedAt=Date.now()}
+function switchTo(id){collect();persist();currentId=id;fill()}
+function create(){collect();persist();let x=blank();db.items.unshift(x);currentId=x.id;persist();fill();$("person").focus()}
+function progress(){let x=cur();if(!x)return;let total=SECTIONS.reduce((a,s)=>a+s.questions.length,0),done=Object.values(x.done).filter(Boolean).length;$("progressText").textContent=done+" / "+total+" 题";SECTIONS.forEach((s,i)=>{$("count-"+i).textContent=s.questions.filter((q,j)=>x.done[i+"_"+j]).length+"/"+s.questions.length+" 个核心问题"})}
+function del(id){
+const target=db.items.find(x=>x.id===id);if(!target)return;
+const label=target.person||"未命名访谈";
+if(!confirm("确定删除「"+label+"」这份访谈记录？此操作无法撤销。"))return;
+collect();
+db.items=db.items.filter(x=>x.id!==id);
+if(db.items.length===0){const x=blank();db.items=[x];currentId=x.id;}
+else if(currentId===id){currentId=db.items[0].id;}
+fill();persist();
+}
+function download(name,txt,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function markdown(){collect();persist();let x=cur(),o=`# 客户真实需求访谈记录\n\n- 访谈对象：${x.person||"未填写"}\n- 日期：${x.date||"未填写"}\n- 用户类型：${x.role||"未填写"}\n- 研究场景：${x.topic||"未填写"}\n\n`;SECTIONS.forEach((s,i)=>{o+=`## ${s.title}\n\n`;s.questions.forEach((q,j)=>{let k=i+"_"+j;o+=`- [${x.done[k]?"x":" "}] **核心问题：${q.q}**\n\n  ${x.answers[k]||"（未记录）"}\n`;q.f.forEach((f,n)=>{let fk=k+"_"+n;if(x.followAnswers[fk])o+=`  - 追问：${f}\n    - ${x.followAnswers[fk]}\n`});o+="\n"})});o+=`## 整体记录\n\n${x.rawNotes||"（未记录）"}\n\n## 初步判断\n\n${x.insights||"（未记录）"}\n`;download(`客户访谈-${(x.person||"未命名").replace(/[\\/:*?"<>|]/g,"_")}.md`,o,"text/markdown;charset=utf-8")}
+function json(){collect();persist();download("客户访谈数据备份.json",JSON.stringify(db,null,2),"application/json;charset=utf-8")}
+["person","date","role","topic","rawNotes","insights"].forEach(k=>$(k).addEventListener("input",()=>{collect();persist()}));
+$("newInterviewSidebar").onclick=create;$("exportMd").onclick=markdown;$("exportJson").onclick=json;
+const backToTop=$("backToTop");
+function updateBackToTop(){const visible=window.scrollY>320;backToTop.classList.toggle("is-visible",visible);backToTop.tabIndex=visible?0:-1;backToTop.setAttribute("aria-hidden",String(!visible))}
+window.addEventListener("scroll",updateBackToTop,{passive:true});
+backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+renderSections();fill();updateBackToTop();
+</script></body></html>
