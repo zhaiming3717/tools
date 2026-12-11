@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJyYW5kIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzQ1NmNmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyOTRmZGYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE5LjM1IiBmaWxsPSJ1cmwoI2JyYW5kKSIvPgogIDx0ZXh0IHg9IjMyIiB5PSIzMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiCiAgICAgICAgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LFNlZ29lIFVJLFBpbmdGYW5nIFNDLE1pY3Jvc29mdCBZYUhlaSxzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPuiuvzwvdGV4dD4KPC9zdmc+">
 <title>客户真实需求访谈表</title>
 <style>
 :root{
@@ -52,7 +53,7 @@ h1{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0;font-weight:7
 .content-card{padding:20px 22px}
 .card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
 .card-heading h2{font-size:15px;font-weight:750;margin:0}
-.save-status{display:inline-flex;align-items:center;gap:6px;color:#21845a;font-size:11px;font-weight:650;white-space:nowrap}
+.save-status{display:inline-flex;align-items:center;gap:6px;color:#21845a;font-size:11px;font-weight:650;white-space:nowrap}.save-status:empty{display:none}
 .save-dot{width:6px;height:6px;border-radius:50%;background:#2aa56f;display:inline-block}
 .question-main{cursor:pointer}
 .question-main:hover .qtext{color:var(--accent)}
@@ -110,7 +111,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 <header class="topbar"><div class="brand"><div class="brand-mark">访</div><h1>客户真实需求访谈表</h1></div>
 <div class="header-actions"><button class="btn" id="exportMd">导出 Markdown</button><button class="btn" id="exportJson">导出 JSON</button><button class="btn" onclick="window.print()">打印 / PDF</button></div></header>
 <div class="workspace"><aside class="panel sidebar"><div class="side-head"><div class="side-title"><h2>访谈记录</h2><span class="record-total" id="recordCount">1 份</span></div><button class="btn primary new-record-btn" id="newInterviewSidebar">＋ 新建访谈</button></div><div id="interviewList" class="interview-list"></div><div class="progress-wrap"><div class="progress-label"><span>核心问题完成度</span><strong id="progressText">0 / 16 题</strong></div></div></aside>
-<main class="main-column"><section class="panel content-card"><div class="card-heading"><div><div class="card-kicker">INTERVIEW DETAILS</div><h2>访谈信息</h2></div><span class="save-status" id="saveStatus"><span class="save-dot"></span>已保存</span></div><div class="meta-grid">
+<main class="main-column"><section class="panel content-card"><div class="card-heading"><div><div class="card-kicker">INTERVIEW DETAILS</div><h2>访谈信息</h2></div><span class="save-status" id="saveStatus"></span></div><div class="meta-grid">
 <div class="field"><label for="person">访谈对象 / 用户代号</label><input id="person" placeholder="例如：电商美工 A"></div><div class="field"><label for="date">访谈日期</label><input id="date" type="date"></div>
 <div class="field"><label for="role">职业 / 用户类型</label><input id="role" placeholder="例如：电商图片编辑"></div><div class="field"><label for="topic">研究的问题 / 场景</label><input id="topic" placeholder="例如：批量处理商品图片"></div></div>
 </section><div id="sections" class="section-list"></div>
@@ -161,7 +162,8 @@ let x=blank("访谈 1");return{items:[x],currentId:x.id}
 }
 function cur(){return db.items.find(x=>x.id===currentId)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function persist(){db.currentId=currentId;localStorage.setItem(KEY,JSON.stringify(db));$("saveStatus").innerHTML='<span class="save-dot"></span>已保存';renderList();progress()}
+function formatSaveTime(timestamp){return new Date(timestamp).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}
+function persist(showStatus=true){const x=cur();if(x)x.updatedAt=Date.now();db.currentId=currentId;localStorage.setItem(KEY,JSON.stringify(db));if(showStatus)$("saveStatus").innerHTML='<span class="save-dot"></span>已保存 · '+formatSaveTime(x?.updatedAt||Date.now());renderList();progress()}
 function renderList(){
 $("recordCount").textContent=db.items.length+" 份";
 $("interviewList").innerHTML=db.items.map((x,i)=>`<div class="interview-row">
@@ -176,11 +178,11 @@ document.querySelectorAll("[data-toggle]").forEach(h=>{const toggle=()=>{let b=$
 document.querySelectorAll("[data-done]").forEach(c=>c.onchange=()=>{let k=c.dataset.done;cur().done[k]=c.checked;document.querySelector(`[data-label="${k}"]`).classList.toggle("done",c.checked);persist()});
 document.querySelectorAll("[data-answer]").forEach(t=>t.oninput=()=>{cur().answers[t.dataset.answer]=t.value;persist()});
 document.querySelectorAll("[data-follow]").forEach(t=>t.oninput=()=>{cur().followAnswers[t.dataset.follow]=t.value;persist()})}
-function fill(){let x=cur();["person","date","role","topic","rawNotes","insights"].forEach(k=>$(k).value=x[k]||"");document.querySelectorAll("[data-answer]").forEach(t=>t.value=x.answers[t.dataset.answer]||"");document.querySelectorAll("[data-follow]").forEach(t=>t.value=x.followAnswers[t.dataset.follow]||"");document.querySelectorAll("[data-done]").forEach(c=>{c.checked=!!x.done[c.dataset.done];document.querySelector(`[data-label="${c.dataset.done}"]`).classList.toggle("done",c.checked)});document.querySelectorAll(".section-body").forEach(b=>b.classList.remove("hidden"));document.querySelectorAll("[data-toggle]").forEach(h=>{h.querySelector(".chevron").textContent="⌄";h.setAttribute("aria-expanded","true")});document.querySelectorAll(".followups").forEach(d=>d.open=false);renderList();progress()}
+function fill(){let x=cur();$("saveStatus").textContent="";["person","date","role","topic","rawNotes","insights"].forEach(k=>$(k).value=x[k]||"");document.querySelectorAll("[data-answer]").forEach(t=>t.value=x.answers[t.dataset.answer]||"");document.querySelectorAll("[data-follow]").forEach(t=>t.value=x.followAnswers[t.dataset.follow]||"");document.querySelectorAll("[data-done]").forEach(c=>{c.checked=!!x.done[c.dataset.done];document.querySelector(`[data-label="${c.dataset.done}"]`).classList.toggle("done",c.checked)});document.querySelectorAll(".section-body").forEach(b=>b.classList.remove("hidden"));document.querySelectorAll("[data-toggle]").forEach(h=>{h.querySelector(".chevron").textContent="⌄";h.setAttribute("aria-expanded","true")});document.querySelectorAll(".followups").forEach(d=>d.open=false);renderList();progress()}
 function collect(){let x=cur();["person","date","role","topic","rawNotes","insights"].forEach(k=>x[k]=$(k).value);x.updatedAt=Date.now()}
-function switchTo(id){collect();persist();currentId=id;fill()}
+function switchTo(id){collect();persist(false);currentId=id;fill()}
 function nextRecordName(){const names=new Set(db.items.map(x=>x.recordName).filter(Boolean));let n=1;while(names.has("访谈 "+n))n++;return "访谈 "+n}
-function create(){collect();persist();let x=blank(nextRecordName());db.items.unshift(x);currentId=x.id;persist();fill();$("person").focus()}
+function create(){collect();persist(false);let x=blank(nextRecordName());db.items.unshift(x);currentId=x.id;persist(false);fill();$("person").focus()}
 function progress(){let x=cur();if(!x)return;let total=SECTIONS.reduce((a,s)=>a+s.questions.length,0),done=Object.values(x.done).filter(Boolean).length;$("progressText").textContent=done+" / "+total+" 题";SECTIONS.forEach((s,i)=>{$("count-"+i).textContent=s.questions.filter((q,j)=>x.done[i+"_"+j]).length+"/"+s.questions.length+" 个核心问题"})}
 function del(id){
 const target=db.items.find(x=>x.id===id);if(!target)return;
@@ -190,11 +192,11 @@ collect();
 db.items=db.items.filter(x=>x.id!==id);
 if(db.items.length===0){const x=blank();db.items=[x];currentId=x.id;}
 else if(currentId===id){currentId=db.items[0].id;}
-fill();persist();
+fill();persist(false);
 }
 function download(name,txt,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function markdown(){collect();persist();let x=cur(),o=`# 客户真实需求访谈记录\n\n- 访谈对象：${x.person||"未填写"}\n- 日期：${x.date||"未填写"}\n- 用户类型：${x.role||"未填写"}\n- 研究场景：${x.topic||"未填写"}\n\n`;SECTIONS.forEach((s,i)=>{o+=`## ${s.title}\n\n`;s.questions.forEach((q,j)=>{let k=i+"_"+j;o+=`- [${x.done[k]?"x":" "}] **核心问题：${q.q}**\n\n  ${x.answers[k]||"（未记录）"}\n`;q.f.forEach((f,n)=>{let fk=k+"_"+n;if(x.followAnswers[fk])o+=`  - 追问：${f}\n    - ${x.followAnswers[fk]}\n`});o+="\n"})});o+=`## 整体记录\n\n${x.rawNotes||"（未记录）"}\n\n## 初步判断\n\n${x.insights||"（未记录）"}\n`;download(`客户访谈-${(x.person||"未命名").replace(/[\\/:*?"<>|]/g,"_")}.md`,o,"text/markdown;charset=utf-8")}
-function json(){collect();persist();download("客户访谈数据备份.json",JSON.stringify(db,null,2),"application/json;charset=utf-8")}
+function markdown(){collect();persist(false);let x=cur(),o=`# 客户真实需求访谈记录\n\n- 访谈对象：${x.person||"未填写"}\n- 日期：${x.date||"未填写"}\n- 用户类型：${x.role||"未填写"}\n- 研究场景：${x.topic||"未填写"}\n\n`;SECTIONS.forEach((s,i)=>{o+=`## ${s.title}\n\n`;s.questions.forEach((q,j)=>{let k=i+"_"+j;o+=`- [${x.done[k]?"x":" "}] **核心问题：${q.q}**\n\n  ${x.answers[k]||"（未记录）"}\n`;q.f.forEach((f,n)=>{let fk=k+"_"+n;if(x.followAnswers[fk])o+=`  - 追问：${f}\n    - ${x.followAnswers[fk]}\n`});o+="\n"})});o+=`## 整体记录\n\n${x.rawNotes||"（未记录）"}\n\n## 初步判断\n\n${x.insights||"（未记录）"}\n`;download(`客户访谈-${(x.person||"未命名").replace(/[\\/:*?"<>|]/g,"_")}.md`,o,"text/markdown;charset=utf-8")}
+function json(){collect();persist(false);download("客户访谈数据备份.json",JSON.stringify(db,null,2),"application/json;charset=utf-8")}
 ["person","date","role","topic","rawNotes","insights"].forEach(k=>$(k).addEventListener("input",()=>{collect();persist()}));
 $("newInterviewSidebar").onclick=create;$("exportMd").onclick=markdown;$("exportJson").onclick=json;
 const backToTop=$("backToTop");
