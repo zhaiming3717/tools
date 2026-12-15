@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用户真实需求分析模型｜13个维度</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#202938;--muted:#687386;--line:#e7ebf1;--blue:#4169e1;--soft:#edf2ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.page{max-width:1050px;margin:auto;padding:42px 24px 64px}header{margin-bottom:28px}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--blue)}h1{font-size:30px;line-height:1.3;margin:8px 0 12px}.intro{max-width:760px;color:var(--muted);margin:0}.principle{margin-top:18px;padding:14px 17px;background:var(--soft);border:1px solid #dfe7ff;border-radius:12px;color:#344b87;font-size:14px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 16px}.toolbar p{font-size:13px;color:var(--muted);margin:0}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 13px;color:#455066;cursor:pointer;font-size:13px}.btn:hover{border-color:#b9c8f5;color:var(--blue)}.stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden;box-shadow:0 8px 28px #1f2d4b0a}.stage-head{display:flex;align-items:center;gap:14px;padding:18px 21px;cursor:pointer;list-style:none}.stage-head::-webkit-details-marker{display:none}.stage-num{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--soft);color:var(--blue);font-weight:750;flex:none}.stage-title{font-weight:700;font-size:17px}.stage-sub{font-size:13px;color:var(--muted)}.chevron{margin-left:auto;color:#8791a2;transition:transform .2s}details[open] .chevron{transform:rotate(180deg)}.stage-content{padding:0 21px 18px}.dimension{border-top:1px solid var(--line);padding:16px 0}.dim-top{display:flex;align-items:flex-start;gap:12px}.dim-num{font-size:12px;font-weight:700;color:#8b95a6;min-width:24px;padding-top:3px}.dim-main{flex:1}.dim-title{font-size:15px;margin:0;font-weight:700}.dim-question{font-size:14px;color:#596579;margin:4px 0 0}.expand{border:0;background:none;color:var(--blue);cursor:pointer;font-size:13px;padding:3px 0 3px 8px;white-space:nowrap}.detail{display:none;margin:13px 0 0 36px;padding:14px 16px;background:#f8f9fc;border-radius:11px;font-size:13px}.dimension.open .detail{display:block}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.detail h4{margin:0 0 5px;font-size:12px;color:#52617a}.detail p{margin:0;color:#596579}.prompts{grid-column:1/-1}.detail ul{margin:4px 0 0;padding-left:18px;color:#596579}.detail li{margin:3px 0}.footer{margin-top:23px;padding:17px 19px;background:white;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:13px}.footer strong{color:var(--ink)}@media(max-width:640px){.page{padding:27px 15px 42px}h1{font-size:25px}.stage-head{padding:15px}.stage-content{padding:0 15px 15px}.detail{margin-left:0}.detail-grid{grid-template-columns:1fr}.prompts{grid-column:auto}}@media print{body{background:white}.page{max-width:none;padding:0}.actions,.expand,.chevron{display:none!important}.stage{box-shadow:none;break-inside:avoid}.detail{display:block!important}}
+
+/* Mind map */
+.mindmap-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0 24px;box-shadow:0 8px 28px #1f2d4b0a}
+.mindmap-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.mindmap-heading h2{font-size:18px;margin:0}.mindmap-heading p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.mindmap-root{width:max-content;max-width:100%;margin:0 auto 28px;padding:12px 24px;border-radius:12px;background:#263b68;color:#fff;font-weight:750;text-align:center;position:relative}
+.mindmap-root:after{content:"";position:absolute;width:1px;height:28px;background:#b8c4d8;top:100%;left:50%}
+.mindmap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.mindmap-grid:before{content:"";position:absolute;height:1px;background:#b8c4d8;left:16.66%;right:16.66%;top:-14px}
+.mindmap-branch{position:relative;border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfcff;min-width:0}
+.mindmap-branch:before{content:"";position:absolute;width:1px;height:15px;background:#b8c4d8;left:50%;top:-15px}
+.mindmap-branch h3{font-size:14px;margin:0 0 4px}.mindmap-branch .branch-sub{font-size:11px;color:var(--muted);min-height:36px;margin-bottom:10px}
+.mindmap-node{display:block;width:100%;text-align:left;border:1px solid #e4e9f2;background:#fff;border-radius:9px;padding:8px 10px;margin:7px 0;cursor:pointer;color:#354258;font-size:12px;transition:.15s}
+.mindmap-node:hover{border-color:#9fb3f4;background:var(--soft);color:#294cae;transform:translateY(-1px)}.mindmap-node span{display:inline-block;color:var(--blue);font-weight:750;width:25px}.mindmap-hint{font-size:11px;color:#8a94a5;margin-top:12px}
+@media(max-width:760px){.mindmap-grid{grid-template-columns:1fr;gap:12px}.mindmap-grid:before{display:none}.mindmap-root{margin-bottom:18px}.mindmap-root:after{height:18px}.mindmap-branch:before{display:none}}
+@media print{.mindmap-wrap{box-shadow:none;break-inside:avoid}.mindmap-node{break-inside:avoid}}
+</style></head><body><main class="page"><header><div class="eyebrow">CUSTOMER DISCOVERY FRAMEWORK</div><h1>用户真实需求分析模型</h1><p class="intro">从用户是谁、问题如何发生，到他怎样解决、付出过什么成本，最后判断需求价值。共 3 个阶段、13 个分析维度。</p><div class="principle"><strong>使用原则：</strong>这是一份分析参考框架，不是必须逐项提问的问卷。所有分析内容以用户原话为依据，尽量保留用户的表达。不要把 AI 或访谈者的推断写成用户事实；用户没有提到的信息就留空，后续再追问。</div></header>
+<div class="toolbar"><p>点击任意维度，查看分析目的、观察重点和参考提问。</p><div class="actions"><button class="btn" id="expandAll">全部展开</button><button class="btn" id="collapseAll">全部收起</button><button class="btn" onclick="window.print()">打印 / 保存 PDF</button></div></div>
+<section class="mindmap-wrap" aria-label="用户真实需求分析思维导图">
+<div class="mindmap-heading"><div><h2>需求模型思维导图</h2><p>从中心主题向外，分为 3 个阶段、13 个分析维度。点击任一节点可跳转到对应说明。</p></div></div>
+<div class="mindmap-root">用户真实需求分析模型</div>
+<div class="mindmap-grid" id="mindmap"></div>
+</section>
+<div id="stages"></div><div class="footer"><strong>怎么使用这套模型？</strong><br>先从用户最近一次真实经历聊起，不必按 13 个维度逐条盘问。访谈和复盘时，尽量记录用户原话；不要替用户补充动机、感受或结论。尤其要重视用户过去实际做过什么、花过多少钱，以及问题不解决会带来什么后果。</div></main>
+<script>
+const stages=[
+['发现问题','先弄清楚：谁在什么情况下，遇到了什么问题？',[
+['用户身份','他是什么人？从事什么工作？','理解用户的角色、工作内容和所处环境，判断这类问题通常会出现在谁身上。','职业、岗位、业务类型、熟练程度、决策权，以及他在整个工作流程中的位置。',['你平时主要负责哪一部分工作？','这项工作通常是你自己完成，还是需要和其他人配合？']],
+['发生场景','在什么情况下遇到问题？','还原问题发生的具体情境，而不是停留在抽象描述。','时间、地点、使用的工具、前后步骤、涉及的人，以及当时正在完成的任务。',['能不能讲讲最近一次遇到这个问题时的具体情况？','当时你正在做什么？前一步和后一步分别是什么？']],
+['触发事件','什么事情让他开始寻找解决方案？','找到促使用户采取行动的导火索，理解需求为什么在那个时刻变得迫切。','任务截止、业务增长、平台规则变化、客户要求、错误事故，或原有方法突然失效。',['是什么让你决定开始找其他办法？','在那之前，这个问题一直存在吗？为什么当时没有处理？']],
+['具体困难','哪个环节让他感到麻烦？','把“很麻烦”“不好用”等笼统抱怨，拆解成具体、可观察的问题。','卡在哪一步、哪里容易出错、哪些操作重复、什么环节最耗时或最令人沮丧。',['整个过程中，最让你头疼的是哪一步？','能具体说说那一步为什么难处理吗？']],
+['发生频率','偶尔发生，还是每天发生？','判断问题出现得有多频繁，估计它对用户日常工作的持续影响。','每天、每周、每月发生几次；是否有明显旺季、淡季或业务高峰。',['这种情况一般多久会遇到一次？','最近一个星期或一个月，大概发生过几次？']],
+['问题规模','是一张图片，还是几百张？','衡量每次问题涉及的数量、范围和工作量，避免只知道问题存在，却不知道规模。','单次处理量、文件或任务数量、涉及客户数、业务规模，以及峰值时的数量。',['每次遇到这种情况，通常要处理多少个？','最多的一次大概有多少？']]]],
+['了解解决行为','再看他做过什么：尝试、失败、花费与投入。',[
+['解决尝试','过去试过哪些方法？','了解用户是否主动解决过问题，以及他真实采取过哪些行动。','搜索过什么、使用过什么工具、问过谁、是否自己动手做过，尝试顺序是什么。',['之前遇到这个问题，你是怎么处理的？','还试过其他办法吗？能讲讲当时怎么做的吗？']],
+['失败原因','为什么这些方法不能满足他？','找到现有解决方案留下的缺口，识别用户仍未被满足的部分。','效果不好、操作复杂、速度慢、成本高、稳定性差、不适合工作流程，或根本无法完成任务。',['这个方法哪里不太好用？','它解决了哪一部分？还有哪一部分没有解决？']],
+['已有支出','是否购买过软件、服务或人工帮助？','寻找用户为解决问题投入真金白银的证据，判断问题是否已经进入实际购买行为。','买过什么、向谁付费、付费时间、购买次数、是否续费，以及是否请人代做。',['为了解决这个问题，你之前花钱买过工具或服务吗？','最近一次是什么时候？大概花了多少钱？']],
+['解决成本','花了多少时间、金钱和精力？','量化用户为处理问题付出的代价，理解问题给他带来的实际负担。','每次耗时、每月总耗时、直接支出、人工成本、返工成本，以及注意力和精力消耗。',['通常处理一次要花多长时间？','如果把这些时间累计起来，一个月大概是多少？还有其他开销吗？']]]],
+['判断需求价值','弄清楚用户真正想要的结果，以及是否愿意付费。',[
+['期望结果','他最终希望得到什么？','从用户的角度定义成功：他希望问题解决后，工作或生活发生什么变化。','理想结果、可接受标准、速度、质量、便利程度，以及结果对业务或个人的意义。',['如果这个问题被解决了，你最希望变成什么样？','对你来说，做到什么程度才算真正解决？']],
+['问题后果','如果问题一直得不到解决，会造成什么后果？','了解问题不解决给用户带来的实际影响和代价，判断问题对其工作或生活的重要程度。','收入损失、时间浪费、客户流失、工作延误、机会损失、风险增加，以及其他用户亲口提到的影响。',['过去有没有因为这个问题造成过实际损失或麻烦？','如果继续用现在的方法，接下来可能会发生什么？']],
+['付费行为','是否真的为解决问题付过钱？','区分“觉得有用”和“愿意付费”，用真实交易行为验证需求的商业价值。','是否实际付款、支付金额、购买频率、决策过程、预算来源，以及是否愿意再次购买。',['你上一次为解决这个问题付费是什么时候？','当时买的是什么？花了多少？最后觉得值不值得？']]]],
+ ];
+const mindmap=document.getElementById('mindmap');
+stages.forEach((stage,i)=>{
+  const branch=document.createElement('div');branch.className='mindmap-branch';
+  branch.innerHTML=`<h3>0${i+1}｜${stage[0]}</h3><div class="branch-sub">${stage[1]}</div>`;
+  stage[2].forEach((item,j)=>{
+    const number=stages.slice(0,i).reduce((sum,x)=>sum+x[2].length,0)+j+1;
+    const node=document.createElement('button');node.type='button';node.className='mindmap-node';
+    node.innerHTML=`<span>${String(number).padStart(2,'0')}</span>${item[0]}`;
+    node.addEventListener('click',()=>{const target=document.getElementById('dimension-'+number);if(target){target.classList.add('open');target.querySelector('.expand').textContent='收起详情－';target.scrollIntoView({behavior:'smooth',block:'center'});}});
+    branch.appendChild(node);
+  });mindmap.appendChild(branch);
+});
+const root=document.getElementById('stages');let n=0;
+stages.forEach((s,i)=>{const section=document.createElement('section');section.className='stage';const d=document.createElement('details');d.open=true;const summary=document.createElement('summary');summary.className='stage-head';summary.innerHTML=`<span class="stage-num">0${i+1}</span><span><span class="stage-title">${s[0]}</span><br><span class="stage-sub">${s[1]}</span></span><span class="chevron">⌄</span>`;d.appendChild(summary);const content=document.createElement('div');content.className='stage-content';s[2].forEach(item=>{n++;const a=document.createElement('article');a.className='dimension';a.id='dimension-'+n;const prompts=item[4].map(x=>`<li>${x}</li>`).join('');a.innerHTML=`<div class="dim-top"><span class="dim-num">${String(n).padStart(2,'0')}</span><div class="dim-main"><h3 class="dim-title">${item[0]}</h3><p class="dim-question">${item[1]}</p></div><button class="expand">查看详情＋</button></div><div class="detail"><div class="detail-grid"><div><h4>分析目的</h4><p>${item[2]}</p></div><div><h4>观察重点</h4><p>${item[3]}</p></div><div class="prompts"><h4>${n===14?'复盘时可以这样分类':'参考提问'}</h4><ul>${prompts}</ul></div></div></div>`;a.querySelector('.expand').addEventListener('click',()=>{a.classList.toggle('open');a.querySelector('.expand').textContent=a.classList.contains('open')?'收起详情－':'查看详情＋'});content.appendChild(a)});d.appendChild(content);section.appendChild(d);root.appendChild(section)});
+document.getElementById('expandAll').onclick=()=>document.querySelectorAll('.dimension').forEach(a=>{a.classList.add('open');a.querySelector('.expand').textContent='收起详情－'});document.getElementById('collapseAll').onclick=()=>document.querySelectorAll('.dimension').forEach(a=>{a.classList.remove('open');a.querySelector('.expand').textContent='查看详情＋'});
+</script></body></html>
