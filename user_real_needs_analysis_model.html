@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用户真实需求分析模型｜13个维度</title>
 <style>
-:root{--bg:#f5f7fb;--paper:#fff;--ink:#202938;--muted:#687386;--line:#e7ebf1;--blue:#4169e1;--soft:#edf2ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.page{max-width:1050px;margin:auto;padding:42px 24px 64px}header{margin-bottom:28px}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--blue)}h1{font-size:30px;line-height:1.3;margin:8px 0 12px}.intro{max-width:760px;color:var(--muted);margin:0}.principle{margin-top:18px;padding:14px 17px;background:var(--soft);border:1px solid #dfe7ff;border-radius:12px;color:#344b87;font-size:14px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 16px}.toolbar p{font-size:13px;color:var(--muted);margin:0}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 13px;color:#455066;cursor:pointer;font-size:13px}.btn:hover{border-color:#b9c8f5;color:var(--blue)}.stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden;box-shadow:0 8px 28px #1f2d4b0a}.stage-head{display:flex;align-items:center;gap:14px;padding:18px 21px;cursor:pointer;list-style:none}.stage-head::-webkit-details-marker{display:none}.stage-num{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--soft);color:var(--blue);font-weight:750;flex:none}.stage-title{font-weight:700;font-size:17px}.stage-sub{font-size:13px;color:var(--muted)}.chevron{margin-left:auto;color:#8791a2;transition:transform .2s}details[open] .chevron{transform:rotate(180deg)}.stage-content{padding:0 21px 18px}.dimension{border-top:1px solid var(--line);padding:16px 0}.dim-top{display:flex;align-items:flex-start;gap:12px}.dim-num{font-size:12px;font-weight:700;color:#8b95a6;min-width:24px;padding-top:3px}.dim-main{flex:1}.dim-title{font-size:15px;margin:0;font-weight:700}.dim-question{font-size:14px;color:#596579;margin:4px 0 0}.expand{border:0;background:none;color:var(--blue);cursor:pointer;font-size:13px;padding:3px 0 3px 8px;white-space:nowrap}.detail{display:none;margin:13px 0 0 36px;padding:14px 16px;background:#f8f9fc;border-radius:11px;font-size:13px}.dimension.open .detail{display:block}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.detail h4{margin:0 0 5px;font-size:12px;color:#52617a}.detail p{margin:0;color:#596579}.prompts{grid-column:1/-1}.detail ul{margin:4px 0 0;padding-left:18px;color:#596579}.detail li{margin:3px 0}.footer{margin-top:23px;padding:17px 19px;background:white;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:13px}.footer strong{color:var(--ink)}@media(max-width:640px){.page{padding:27px 15px 42px}h1{font-size:25px}.stage-head{padding:15px}.stage-content{padding:0 15px 15px}.detail{margin-left:0}.detail-grid{grid-template-columns:1fr}.prompts{grid-column:auto}}@media print{body{background:white}.page{max-width:none;padding:0}.actions,.expand,.chevron{display:none!important}.stage{box-shadow:none;break-inside:avoid}.detail{display:block!important}}
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#202938;--muted:#687386;--line:#e7ebf1;--blue:#4169e1;--soft:#edf2ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.page{max-width:1050px;margin:auto;padding:42px 24px 64px}header{margin-bottom:28px}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--blue)}h1{font-size:30px;line-height:1.3;margin:8px 0 12px}.intro{max-width:760px;color:var(--muted);margin:0}.principle{margin-top:18px;padding:14px 17px;background:var(--soft);border:1px solid #dfe7ff;border-radius:12px;color:#344b87;font-size:14px}.toolbar{display:flex;justify-content:flex-start;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 16px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 13px;color:#455066;cursor:pointer;font-size:13px;font-family:inherit;line-height:1.4}.btn:hover{border-color:#b9c8f5;color:var(--blue)}.btn:focus-visible{outline:2px solid #9fb3f4;outline-offset:2px}.stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden;box-shadow:0 8px 28px #1f2d4b0a}.stage-head{display:flex;align-items:center;gap:14px;padding:18px 21px;cursor:pointer;list-style:none}.stage-head::-webkit-details-marker{display:none}.stage-num{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--soft);color:var(--blue);font-weight:750;flex:none}.stage-title{font-weight:700;font-size:17px}.stage-sub{font-size:13px;color:var(--muted)}.chevron{margin-left:auto;color:#8791a2;transition:transform .2s}details[open] .chevron{transform:rotate(180deg)}.stage-content{padding:0 21px 18px}.dimension{border-top:1px solid var(--line);padding:16px 0}.dimension.just-added{animation:justAdded 1.8s ease}@keyframes justAdded{0%{background:#edf2ff}100%{background:transparent}}.dim-top{display:flex;align-items:flex-start;gap:12px;cursor:pointer}.dim-num{font-size:12px;font-weight:700;color:#8b95a6;min-width:24px;padding-top:3px}.dim-toggle{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;flex:1;min-width:0;display:block;border-radius:6px}.dim-toggle:focus-visible{outline:2px solid #9fb3f4;outline-offset:3px}.dim-toggle:hover .dim-title{color:var(--blue)}.dim-title{display:block;font-size:15px;margin:0;font-weight:700;line-height:1.5}.dim-question{display:block;font-size:14px;color:#596579;margin:4px 0 0;line-height:1.65}.dim-actions{display:flex;align-items:center;gap:1px;flex:none;padding-top:1px}.mini-btn{border:0;background:none;color:#8a94a5;cursor:pointer;font-size:12px;padding:3px 6px;border-radius:6px;line-height:1.5;font-family:inherit;white-space:nowrap}.mini-btn:hover{background:var(--soft);color:var(--blue)}.mini-btn:focus-visible{outline:2px solid #9fb3f4;outline-offset:1px}.mini-btn.danger:hover{background:#fff0ef;color:#c0392b}.detail{display:none;margin:13px 0 0 36px;padding:14px 16px;background:#f8f9fc;border-radius:11px;font-size:13px}.dimension.open .detail{display:block}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.detail h4{margin:0 0 5px;font-size:12px;color:#52617a}.detail p{margin:0;color:#596579}.prompts{grid-column:1/-1}.detail ul{margin:4px 0 0;padding-left:18px;color:#596579}.detail li{margin:3px 0}.placeholder{color:#9aa4b5}.empty-stage{margin:0;padding:18px 0 14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}.add-question{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px dashed #b9c8f5;border-radius:10px;background:#fbfcff;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:center}.add-question:hover{background:var(--soft);border-color:#9fb3f4}.add-question:focus-visible{outline:2px solid #9fb3f4;outline-offset:2px}.footer{margin-top:23px;padding:17px 19px;background:white;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:13px}.footer strong{color:var(--ink)}
 
 /* Mind map */
 .mindmap-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0 24px;box-shadow:0 8px 28px #1f2d4b0a}
@@ -14,20 +14,89 @@
 .mindmap-branch{position:relative;border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfcff;min-width:0}
 .mindmap-branch:before{content:"";position:absolute;width:1px;height:15px;background:#b8c4d8;left:50%;top:-15px}
 .mindmap-branch h3{font-size:14px;margin:0 0 4px}.mindmap-branch .branch-sub{font-size:11px;color:var(--muted);min-height:36px;margin-bottom:10px}
-.mindmap-node{display:block;width:100%;text-align:left;border:1px solid #e4e9f2;background:#fff;border-radius:9px;padding:8px 10px;margin:7px 0;cursor:pointer;color:#354258;font-size:12px;transition:.15s}
-.mindmap-node:hover{border-color:#9fb3f4;background:var(--soft);color:#294cae;transform:translateY(-1px)}.mindmap-node span{display:inline-block;color:var(--blue);font-weight:750;width:25px}.mindmap-hint{font-size:11px;color:#8a94a5;margin-top:12px}
+.mindmap-node{display:block;width:100%;text-align:left;border:1px solid #e4e9f2;background:#fff;border-radius:9px;padding:8px 10px;margin:7px 0;cursor:pointer;color:#354258;font-size:12px;transition:.15s;font-family:inherit}
+.mindmap-node:hover{border-color:#9fb3f4;background:var(--soft);color:#294cae;transform:translateY(-1px)}.mindmap-node span{display:inline-block;color:var(--blue);font-weight:750;width:25px}.mindmap-hint{font-size:11px;color:#8a94a5;margin-top:12px}.mindmap-empty{font-size:12px;color:#8a94a5;padding:8px 2px}
 @media(max-width:760px){.mindmap-grid{grid-template-columns:1fr;gap:12px}.mindmap-grid:before{display:none}.mindmap-root{margin-bottom:18px}.mindmap-root:after{height:18px}.mindmap-branch:before{display:none}}
-@media print{.mindmap-wrap{box-shadow:none;break-inside:avoid}.mindmap-node{break-inside:avoid}}
-</style></head><body><main class="page"><header><div class="eyebrow">CUSTOMER DISCOVERY FRAMEWORK</div><h1>用户真实需求分析模型</h1><p class="intro">从用户是谁、问题如何发生，到他怎样解决、付出过什么成本，最后判断需求价值。共 3 个阶段、13 个分析维度。</p><div class="principle"><strong>使用原则：</strong>这是一份分析参考框架，不是必须逐项提问的问卷。所有分析内容以用户原话为依据，尽量保留用户的表达。不要把 AI 或访谈者的推断写成用户事实；用户没有提到的信息就留空，后续再追问。</div></header>
-<div class="toolbar"><p>点击任意维度，查看分析目的、观察重点和参考提问。</p><div class="actions"><button class="btn" id="expandAll">全部展开</button><button class="btn" id="collapseAll">全部收起</button><button class="btn" onclick="window.print()">打印 / 保存 PDF</button></div></div>
+
+/* Editor dialog */
+dialog.editor{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 40px);color:var(--ink);background:#fff;box-shadow:0 24px 70px #16213a33;overflow:hidden}
+dialog.editor::backdrop{background:#1b2434a6;backdrop-filter:blur(2px)}
+.editor-form{display:flex;flex-direction:column;max-height:calc(100vh - 40px);margin:0}
+.editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 8px}
+.editor-head h2{margin:0;font-size:18px}
+.icon-close{border:0;background:none;font-size:24px;line-height:1;color:#8791a2;cursor:pointer;padding:2px 7px;border-radius:8px;font-family:inherit}
+.icon-close:hover{background:var(--bg);color:var(--ink)}
+.icon-close:focus-visible{outline:2px solid #9fb3f4;outline-offset:1px}
+.editor-sub{margin:0;padding:0 22px 6px;font-size:12px;color:var(--muted)}
+.editor-body{padding:10px 22px 4px;overflow-y:auto;display:flex;flex-direction:column;gap:13px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#455066;font-weight:600}
+.field input[type=text],.field textarea{width:100%;border:1px solid #dbe2ee;border-radius:9px;padding:9px 11px;font:inherit;font-weight:400;color:var(--ink);background:#fff;outline:none;resize:vertical;line-height:1.55}
+.field input[type=text]:focus,.field textarea:focus{border-color:#8ea7f2;box-shadow:0 0 0 3px #4169e122}
+.field .req{color:#c0392b;margin-left:2px}
+.prompt-list{display:flex;flex-direction:column;gap:7px}
+.prompt-row{display:flex;gap:7px;align-items:center}
+.prompt-row input{flex:1;min-width:0}
+.prompt-remove{border:1px solid var(--line);background:#fff;color:#8a94a5;border-radius:8px;padding:7px 9px;font-size:12px;cursor:pointer;flex:none;white-space:nowrap;font-family:inherit}
+.prompt-remove:hover{border-color:#f0b6ae;color:#c0392b;background:#fff7f6}
+.add-prompt{align-self:flex-start;border:0;background:none;color:var(--blue);font-size:13px;cursor:pointer;padding:3px 0;font-weight:500;font-family:inherit}
+.add-prompt:hover{text-decoration:underline}
+.form-error{margin:0;min-height:18px;font-size:12px;color:#c0392b;font-weight:500}
+.editor-foot{display:flex;justify-content:flex-end;gap:9px;padding:12px 22px 18px;border-top:1px solid var(--line);background:#fbfcff;border-radius:0 0 16px 16px;flex:none}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.btn.primary:hover{background:#3358cc;border-color:#3358cc;color:#fff}
+.btn.danger:hover{border-color:#e7b4ae;color:#c0392b}
+
+@media(max-width:640px){.page{padding:27px 15px 42px}h1{font-size:25px}.stage-head{padding:15px}.stage-content{padding:0 15px 15px}.detail{margin-left:0}.detail-grid{grid-template-columns:1fr}.prompts{grid-column:auto}.dim-top{flex-wrap:wrap;row-gap:6px}.dim-actions{width:100%;padding-left:36px;padding-top:0}.editor-head{padding:15px 16px 8px}.editor-sub{padding:0 16px 4px}.editor-body{padding:8px 16px 4px}.editor-foot{padding:10px 16px 14px}}
+@media print{body{background:white}.page{max-width:none;padding:0}.actions,.chevron,.mini-btn,.add-question,.empty-stage{display:none!important}.stage{box-shadow:none;break-inside:avoid}.detail{display:block!important}.dim-top{cursor:default}.dimension.just-added{animation:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.mindmap-node,.chevron{transition:none}.dimension.just-added{animation:none}}
+</style></head><body><main class="page"><header><div class="eyebrow">CUSTOMER DISCOVERY FRAMEWORK</div><h1>用户真实需求分析模型</h1><p class="intro">从用户是谁、问题如何发生，到他怎样解决、付出过什么成本，最后判断需求价值。共 3 个阶段、<span class="dim-count">13</span> 个分析维度。</p><div class="principle"><strong>使用原则：</strong>这是一份分析参考框架，不是必须逐项提问的问卷。所有分析内容以用户原话为依据，尽量保留用户的表达。不要把 AI 或访谈者的推断写成用户事实；用户没有提到的信息就留空，后续再追问。</div></header>
+<div class="toolbar"><div class="actions"><button class="btn" id="expandAll" type="button">全部展开</button><button class="btn" id="collapseAll" type="button">全部收起</button><button class="btn" id="exportBtn" type="button">导出备份</button><button class="btn" id="importBtn" type="button">导入备份</button><input type="file" id="importFile" accept=".json,application/json" hidden><button class="btn danger" id="resetBtn" type="button">恢复默认</button><button class="btn" type="button" onclick="window.print()">打印 / 保存 PDF</button></div></div>
 <section class="mindmap-wrap" aria-label="用户真实需求分析思维导图">
-<div class="mindmap-heading"><div><h2>需求模型思维导图</h2><p>从中心主题向外，分为 3 个阶段、13 个分析维度。点击任一节点可跳转到对应说明。</p></div></div>
+<div class="mindmap-heading"><div><h2>需求模型思维导图</h2><p>从中心主题向外，分为 3 个阶段、<span class="dim-count">13</span> 个分析维度。点击任一节点可跳转到对应说明。</p></div></div>
 <div class="mindmap-root">用户真实需求分析模型</div>
 <div class="mindmap-grid" id="mindmap"></div>
 </section>
 <div id="stages"></div><div class="footer"><strong>怎么使用这套模型？</strong><br>先从用户最近一次真实经历聊起，不必按 13 个维度逐条盘问。访谈和复盘时，尽量记录用户原话；不要替用户补充动机、感受或结论。尤其要重视用户过去实际做过什么、花过多少钱，以及问题不解决会带来什么后果。</div></main>
+<dialog class="editor" id="editDialog" aria-labelledby="editorTitle">
+  <form class="editor-form" id="editForm" novalidate>
+    <div class="editor-head">
+      <h2 id="editorTitle">编辑问题</h2>
+      <button type="button" class="icon-close" id="editCloseX" aria-label="关闭">×</button>
+    </div>
+    <p class="editor-sub" id="editorSub"></p>
+    <div class="editor-body">
+      <label class="field">
+        <span>问题标题<span class="req">*</span></span>
+        <input type="text" id="fTitle" placeholder="例如：用户身份" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>问题描述<span class="req">*</span></span>
+        <textarea id="fQuestion" rows="2" placeholder="用一句话写下你想了解什么，例如：他是什么人？从事什么工作？"></textarea>
+      </label>
+      <label class="field">
+        <span>分析目的</span>
+        <textarea id="fPurpose" rows="3" placeholder="为什么要问这个问题，想从中了解什么"></textarea>
+      </label>
+      <label class="field">
+        <span>观察重点</span>
+        <textarea id="fFocus" rows="3" placeholder="访谈或观察时重点关注哪些信息"></textarea>
+      </label>
+      <div class="field">
+        <span>参考提问</span>
+        <div class="prompt-list" id="promptList"></div>
+        <button type="button" class="add-prompt" id="addPromptBtn">＋ 添加一条参考提问</button>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+    </div>
+    <div class="editor-foot">
+      <button type="button" class="btn" id="editCancelBtn">取消</button>
+      <button type="submit" class="btn primary">保存</button>
+    </div>
+  </form>
+</dialog>
 <script>
-const stages=[
+/* ---------- 原始默认数据 ---------- */
+const DEFAULT_STAGES=[
 ['发现问题','先弄清楚：谁在什么情况下，遇到了什么问题？',[
 ['用户身份','他是什么人？从事什么工作？','理解用户的角色、工作内容和所处环境，判断这类问题通常会出现在谁身上。','职业、岗位、业务类型、熟练程度、决策权，以及他在整个工作流程中的位置。',['你平时主要负责哪一部分工作？','这项工作通常是你自己完成，还是需要和其他人配合？']],
 ['发生场景','在什么情况下遇到问题？','还原问题发生的具体情境，而不是停留在抽象描述。','时间、地点、使用的工具、前后步骤、涉及的人，以及当时正在完成的任务。',['能不能讲讲最近一次遇到这个问题时的具体情况？','当时你正在做什么？前一步和后一步分别是什么？']],
@@ -44,20 +113,479 @@ const stages=[
 ['期望结果','他最终希望得到什么？','从用户的角度定义成功：他希望问题解决后，工作或生活发生什么变化。','理想结果、可接受标准、速度、质量、便利程度，以及结果对业务或个人的意义。',['如果这个问题被解决了，你最希望变成什么样？','对你来说，做到什么程度才算真正解决？']],
 ['问题后果','如果问题一直得不到解决，会造成什么后果？','了解问题不解决给用户带来的实际影响和代价，判断问题对其工作或生活的重要程度。','收入损失、时间浪费、客户流失、工作延误、机会损失、风险增加，以及其他用户亲口提到的影响。',['过去有没有因为这个问题造成过实际损失或麻烦？','如果继续用现在的方法，接下来可能会发生什么？']],
 ['付费行为','是否真的为解决问题付过钱？','区分“觉得有用”和“愿意付费”，用真实交易行为验证需求的商业价值。','是否实际付款、支付金额、购买频率、决策过程、预算来源，以及是否愿意再次购买。',['你上一次为解决这个问题付费是什么时候？','当时买的是什么？花了多少？最后觉得值不值得？']]]],
- ];
-const mindmap=document.getElementById('mindmap');
-stages.forEach((stage,i)=>{
-  const branch=document.createElement('div');branch.className='mindmap-branch';
-  branch.innerHTML=`<h3>0${i+1}｜${stage[0]}</h3><div class="branch-sub">${stage[1]}</div>`;
-  stage[2].forEach((item,j)=>{
-    const number=stages.slice(0,i).reduce((sum,x)=>sum+x[2].length,0)+j+1;
-    const node=document.createElement('button');node.type='button';node.className='mindmap-node';
-    node.innerHTML=`<span>${String(number).padStart(2,'0')}</span>${item[0]}`;
-    node.addEventListener('click',()=>{const target=document.getElementById('dimension-'+number);if(target){target.classList.add('open');target.querySelector('.expand').textContent='收起详情－';target.scrollIntoView({behavior:'smooth',block:'center'});}});
-    branch.appendChild(node);
-  });mindmap.appendChild(branch);
+];
+
+/* ---------- 常量与工具 ---------- */
+const APP_ID='user-real-needs-analysis-model';
+const DATA_VERSION=1;
+const STORAGE_KEY='user-real-needs-analysis-model:v1';
+const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionBehavior=()=>reduceMotion?'auto':'smooth';
+
+function uid(){
+  return 'q-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+}
+function esc(value){
+  return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function cloneDefaults(){
+  let seq=0;
+  return {
+    app:APP_ID,
+    version:DATA_VERSION,
+    stages:DEFAULT_STAGES.map(stage=>({
+      title:stage[0],
+      subtitle:stage[1],
+      questions:stage[2].map(item=>({
+        id:'q'+(++seq),
+        title:item[0],
+        question:item[1],
+        purpose:item[2],
+        focus:item[3],
+        prompts:item[4].slice()
+      }))
+    }))
+  };
+}
+function normalizeState(raw){
+  if(!raw||typeof raw!=='object'||!Array.isArray(raw.stages)){
+    throw new Error('备份文件格式不正确：缺少阶段数据');
+  }
+  const defaults=cloneDefaults();
+  if(raw.stages.length!==defaults.stages.length){
+    throw new Error('备份文件的阶段数量与当前模型不一致');
+  }
+  const usedIds=new Set();
+  const stages=raw.stages.map((stage,i)=>{
+    if(!stage||typeof stage!=='object'||!Array.isArray(stage.questions)){
+      throw new Error('第 '+(i+1)+' 个阶段的数据格式不正确');
+    }
+    const def=defaults.stages[i];
+    const text=value=>typeof value==='string'?value.trim():'';
+    const questions=stage.questions.map((q,j)=>{
+      if(!q||typeof q!=='object'){
+        throw new Error('第 '+(i+1)+' 个阶段的第 '+(j+1)+' 个问题格式不正确');
+      }
+      let id=typeof q.id==='string'&&q.id?q.id:uid();
+      while(usedIds.has(id)) id=uid();
+      usedIds.add(id);
+      const prompts=Array.isArray(q.prompts)?q.prompts.map(text).filter(Boolean):[];
+      return {
+        id,
+        title:text(q.title)||'未命名问题',
+        question:text(q.question),
+        purpose:text(q.purpose),
+        focus:text(q.focus),
+        prompts
+      };
+    });
+    return {title:def.title,subtitle:def.subtitle,questions};
+  });
+  return {app:APP_ID,version:DATA_VERSION,stages};
+}
+function fileStamp(date){
+  const pad=n=>String(n).padStart(2,'0');
+  return date.getFullYear()+pad(date.getMonth()+1)+pad(date.getDate())+'-'+pad(date.getHours())+pad(date.getMinutes());
+}
+
+/* ---------- 状态与本地保存 ---------- */
+function loadInitialState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      return normalizeState(JSON.parse(raw));
+    }
+  }catch(err){
+    console.warn('读取本地保存失败，将使用默认内容',err);
+  }
+  return cloneDefaults();
+}
+let state=loadInitialState();
+const openIds=new Set();
+const stageOpen=[true,true,true];
+let justAddedId=null;
+let editing=null;
+
+function totalQuestions(){
+  return state.stages.reduce((sum,stage)=>sum+stage.questions.length,0);
+}
+function persist(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  }catch(err){
+    console.warn('当前浏览器无法本地保存，建议使用「导出备份」保存修改',err);
+  }
+}
+
+/* ---------- 渲染 ---------- */
+function findQuestion(id){
+  for(let si=0;si<state.stages.length;si++){
+    const q=state.stages[si].questions.find(item=>item.id===id);
+    if(q) return {stageIndex:si,question:q};
+  }
+  return null;
+}
+function findDimensionEl(id){
+  return Array.from(document.querySelectorAll('.dimension')).find(el=>el.dataset.id===id)||null;
+}
+function render(){
+  /* 思维导图 */
+  const mindmap=document.getElementById('mindmap');
+  mindmap.innerHTML='';
+  let running=0;
+  state.stages.forEach((stage,i)=>{
+    const branch=document.createElement('div');
+    branch.className='mindmap-branch';
+    branch.innerHTML='<h3>0'+(i+1)+'｜'+esc(stage.title)+'</h3><div class="branch-sub">'+esc(stage.subtitle)+'</div>';
+    if(!stage.questions.length){
+      const empty=document.createElement('div');
+      empty.className='mindmap-empty';
+      empty.textContent='暂无问题';
+      branch.appendChild(empty);
+    }
+    stage.questions.forEach(q=>{
+      running++;
+      const number=running;
+      const node=document.createElement('button');
+      node.type='button';
+      node.className='mindmap-node';
+      node.innerHTML='<span>'+String(number).padStart(2,'0')+'</span>'+esc(q.title);
+      node.title='点击跳转到「'+q.title+'」';
+      node.addEventListener('click',()=>focusQuestion(q.id));
+      branch.appendChild(node);
+    });
+    mindmap.appendChild(branch);
+  });
+
+  /* 阶段与问题列表 */
+  const addedId=justAddedId;
+  justAddedId=null;
+  const root=document.getElementById('stages');
+  root.innerHTML='';
+  let n=0;
+  state.stages.forEach((stage,stageIndex)=>{
+    const section=document.createElement('section');
+    section.className='stage';
+    const details=document.createElement('details');
+    details.open=stageOpen[stageIndex];
+    details.addEventListener('toggle',()=>{stageOpen[stageIndex]=details.open;});
+    const summary=document.createElement('summary');
+    summary.className='stage-head';
+    summary.innerHTML='<span class="stage-num">0'+(stageIndex+1)+'</span><span><span class="stage-title">'+esc(stage.title)+'</span><br><span class="stage-sub">'+esc(stage.subtitle)+'</span></span><span class="chevron">⌄</span>';
+    details.appendChild(summary);
+
+    const content=document.createElement('div');
+    content.className='stage-content';
+
+    if(!stage.questions.length){
+      const empty=document.createElement('p');
+      empty.className='empty-stage';
+      empty.textContent='这个阶段还没有问题，点击下方按钮添加。';
+      content.appendChild(empty);
+    }
+
+    stage.questions.forEach(q=>{
+      n++;
+      const number=n;
+      const open=openIds.has(q.id);
+      const article=document.createElement('article');
+      article.className='dimension'+(open?' open':'')+(q.id===addedId?' just-added':'');
+      article.id='dimension-'+number;
+      article.dataset.id=q.id;
+      const bodyHtml=q.purpose?esc(q.purpose):'<span class="placeholder">暂无内容，点击「编辑」补充</span>';
+      const focusHtml=q.focus?esc(q.focus):'<span class="placeholder">暂无内容，点击「编辑」补充</span>';
+      const promptsHtml=q.prompts.length
+        ?'<ul>'+q.prompts.map(text=>'<li>'+esc(text)+'</li>').join('')+'</ul>'
+        :'<p class="placeholder">暂无参考提问，点击「编辑」添加</p>';
+      article.innerHTML=
+        '<div class="dim-top">'+
+          '<span class="dim-num">'+String(number).padStart(2,'0')+'</span>'+
+          '<button type="button" class="dim-toggle" aria-expanded="'+open+'" aria-controls="detail-'+number+'">'+
+            '<span class="dim-title">'+esc(q.title)+'</span>'+
+            '<span class="dim-question">'+esc(q.question)+'</span>'+
+          '</button>'+
+          '<div class="dim-actions">'+
+            '<button type="button" class="mini-btn edit-btn" title="编辑这个问题">编辑</button>'+
+            '<button type="button" class="mini-btn danger delete-btn" title="删除这个问题">删除</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="detail" id="detail-'+number+'">'+
+          '<div class="detail-grid">'+
+            '<div><h4>分析目的</h4><p>'+bodyHtml+'</p></div>'+
+            '<div><h4>观察重点</h4><p>'+focusHtml+'</p></div>'+
+            '<div class="prompts"><h4>参考提问</h4>'+promptsHtml+'</div>'+
+          '</div>'+
+        '</div>';
+
+      article.querySelector('.dim-toggle').addEventListener('click',()=>toggleDimension(q.id));
+      article.querySelector('.edit-btn').addEventListener('click',()=>openEditor(stageIndex,q.id));
+      article.querySelector('.delete-btn').addEventListener('click',()=>deleteQuestion(stageIndex,q.id));
+      article.querySelector('.dim-top').addEventListener('click',event=>{
+        if(event.target.closest('button')) return;
+        toggleDimension(q.id);
+      });
+      content.appendChild(article);
+    });
+
+    const addBtn=document.createElement('button');
+    addBtn.type='button';
+    addBtn.className='add-question';
+    addBtn.textContent='＋ 新增问题';
+    addBtn.addEventListener('click',()=>openEditor(stageIndex,null));
+    content.appendChild(addBtn);
+
+    details.appendChild(content);
+    section.appendChild(details);
+    root.appendChild(section);
+  });
+
+  document.querySelectorAll('.dim-count').forEach(el=>{el.textContent=String(n);});
+}
+
+/* ---------- 展开 / 收起 ---------- */
+function setDimensionOpen(id,open){
+  if(open) openIds.add(id); else openIds.delete(id);
+  const el=findDimensionEl(id);
+  if(!el) return;
+  el.classList.toggle('open',open);
+  const toggle=el.querySelector('.dim-toggle');
+  if(toggle) toggle.setAttribute('aria-expanded',String(open));
+}
+function toggleDimension(id){
+  setDimensionOpen(id,!openIds.has(id));
+}
+function setAllOpen(open){
+  state.stages.forEach(stage=>{
+    stage.questions.forEach(q=>{
+      if(open) openIds.add(q.id); else openIds.delete(q.id);
+    });
+  });
+  document.querySelectorAll('.dimension').forEach(el=>{
+    el.classList.toggle('open',open);
+    const toggle=el.querySelector('.dim-toggle');
+    if(toggle) toggle.setAttribute('aria-expanded',String(open));
+  });
+}
+function focusQuestion(id){
+  const found=findQuestion(id);
+  if(!found) return;
+  openIds.add(id);
+  stageOpen[found.stageIndex]=true;
+  const detailsEls=document.querySelectorAll('#stages details');
+  if(detailsEls[found.stageIndex]) detailsEls[found.stageIndex].open=true;
+  setDimensionOpen(id,true);
+  const el=findDimensionEl(id);
+  if(el){
+    requestAnimationFrame(()=>el.scrollIntoView({behavior:motionBehavior(),block:'center'}));
+  }
+}
+
+/* ---------- 编辑弹窗 ---------- */
+const editDialog=document.getElementById('editDialog');
+const editForm=document.getElementById('editForm');
+const editorTitle=document.getElementById('editorTitle');
+const editorSub=document.getElementById('editorSub');
+const fTitle=document.getElementById('fTitle');
+const fQuestion=document.getElementById('fQuestion');
+const fPurpose=document.getElementById('fPurpose');
+const fFocus=document.getElementById('fFocus');
+const promptList=document.getElementById('promptList');
+const formError=document.getElementById('formError');
+
+function addPromptRow(value){
+  const row=document.createElement('div');
+  row.className='prompt-row';
+  const input=document.createElement('input');
+  input.type='text';
+  input.className='prompt-input';
+  input.value=value||'';
+  input.placeholder='输入一条参考提问，例如：你平时是怎么处理这个问题的？';
+  input.setAttribute('aria-label','参考提问');
+  input.autocomplete='off';
+  const remove=document.createElement('button');
+  remove.type='button';
+  remove.className='prompt-remove';
+  remove.textContent='删除';
+  remove.title='删除这条参考提问';
+  remove.addEventListener('click',()=>{
+    const next=row.nextElementSibling||row.previousElementSibling;
+    row.remove();
+    const target=next?next.querySelector('input'):promptList.querySelector('input');
+    if(target) target.focus();
+  });
+  row.appendChild(input);
+  row.appendChild(remove);
+  promptList.appendChild(row);
+}
+function openEditor(stageIndex,questionId){
+  const stage=state.stages[stageIndex];
+  if(!stage) return;
+  const q=questionId?stage.questions.find(item=>item.id===questionId):null;
+  if(questionId&&!q) return;
+  editing={mode:q?'edit':'new',stageIndex,questionId:q?q.id:null};
+  editorTitle.textContent=q?'编辑问题':'新增问题';
+  editorSub.textContent='所属阶段：'+(stageIndex+1)+'｜'+stage.title;
+  fTitle.value=q?q.title:'';
+  fQuestion.value=q?q.question:'';
+  fPurpose.value=q?q.purpose:'';
+  fFocus.value=q?q.focus:'';
+  promptList.innerHTML='';
+  const prompts=q&&q.prompts.length?q.prompts:[''];
+  prompts.forEach(text=>addPromptRow(text));
+  formError.textContent='';
+  if(typeof editDialog.showModal==='function') editDialog.showModal();
+  else editDialog.setAttribute('open','');
+  requestAnimationFrame(()=>fTitle.focus());
+}
+function closeEditor(){
+  if(editDialog.open){
+    if(typeof editDialog.close==='function') editDialog.close();
+    else editDialog.removeAttribute('open');
+  }
+  editing=null;
+  formError.textContent='';
+}
+editForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!editing) return;
+  const title=fTitle.value.trim();
+  const question=fQuestion.value.trim();
+  const purpose=fPurpose.value.trim();
+  const focus=fFocus.value.trim();
+  const prompts=Array.from(promptList.querySelectorAll('.prompt-input')).map(input=>input.value.trim()).filter(Boolean);
+  if(!title){
+    formError.textContent='请填写问题标题';
+    fTitle.focus();
+    return;
+  }
+  if(!question){
+    formError.textContent='请填写问题描述';
+    fQuestion.focus();
+    return;
+  }
+  const stage=state.stages[editing.stageIndex];
+  if(!stage){closeEditor();return;}
+
+  if(editing.mode==='new'){
+    const newQuestion={id:uid(),title,question,purpose,focus,prompts};
+    stage.questions.push(newQuestion);
+    openIds.add(newQuestion.id);
+    stageOpen[editing.stageIndex]=true;
+    justAddedId=newQuestion.id;
+    closeEditor();
+    persist();
+    render();
+    const el=findDimensionEl(newQuestion.id);
+    if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:motionBehavior(),block:'center'}));
+  }else{
+    const target=stage.questions.find(item=>item.id===editing.questionId);
+    if(!target){closeEditor();return;}
+    Object.assign(target,{title,question,purpose,focus,prompts});
+    closeEditor();
+    persist();
+    render();
+  }
 });
-const root=document.getElementById('stages');let n=0;
-stages.forEach((s,i)=>{const section=document.createElement('section');section.className='stage';const d=document.createElement('details');d.open=true;const summary=document.createElement('summary');summary.className='stage-head';summary.innerHTML=`<span class="stage-num">0${i+1}</span><span><span class="stage-title">${s[0]}</span><br><span class="stage-sub">${s[1]}</span></span><span class="chevron">⌄</span>`;d.appendChild(summary);const content=document.createElement('div');content.className='stage-content';s[2].forEach(item=>{n++;const a=document.createElement('article');a.className='dimension';a.id='dimension-'+n;const prompts=item[4].map(x=>`<li>${x}</li>`).join('');a.innerHTML=`<div class="dim-top"><span class="dim-num">${String(n).padStart(2,'0')}</span><div class="dim-main"><h3 class="dim-title">${item[0]}</h3><p class="dim-question">${item[1]}</p></div><button class="expand">查看详情＋</button></div><div class="detail"><div class="detail-grid"><div><h4>分析目的</h4><p>${item[2]}</p></div><div><h4>观察重点</h4><p>${item[3]}</p></div><div class="prompts"><h4>${n===14?'复盘时可以这样分类':'参考提问'}</h4><ul>${prompts}</ul></div></div></div>`;a.querySelector('.expand').addEventListener('click',()=>{a.classList.toggle('open');a.querySelector('.expand').textContent=a.classList.contains('open')?'收起详情－':'查看详情＋'});content.appendChild(a)});d.appendChild(content);section.appendChild(d);root.appendChild(section)});
-document.getElementById('expandAll').onclick=()=>document.querySelectorAll('.dimension').forEach(a=>{a.classList.add('open');a.querySelector('.expand').textContent='收起详情－'});document.getElementById('collapseAll').onclick=()=>document.querySelectorAll('.dimension').forEach(a=>{a.classList.remove('open');a.querySelector('.expand').textContent='查看详情＋'});
+document.getElementById('editCancelBtn').addEventListener('click',closeEditor);
+document.getElementById('editCloseX').addEventListener('click',closeEditor);
+document.getElementById('addPromptBtn').addEventListener('click',()=>{
+  addPromptRow('');
+  const inputs=promptList.querySelectorAll('.prompt-input');
+  if(inputs.length) inputs[inputs.length-1].focus();
+});
+editDialog.addEventListener('close',()=>{
+  editing=null;
+  formError.textContent='';
+});
+editDialog.addEventListener('click',event=>{
+  if(event.target===editDialog) closeEditor();
+});
+
+/* ---------- 删除 ---------- */
+function deleteQuestion(stageIndex,questionId){
+  const stage=state.stages[stageIndex];
+  if(!stage) return;
+  const q=stage.questions.find(item=>item.id===questionId);
+  if(!q) return;
+  if(!window.confirm('确定删除问题「'+(q.title||'未命名问题')+'」吗？\n删除后，该问题的全部内容将一并移除。')) return;
+  stage.questions=stage.questions.filter(item=>item.id!==questionId);
+  openIds.delete(questionId);
+  persist();
+  render();
+}
+
+/* ---------- 备份：导出 / 导入 / 恢复默认 ---------- */
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const now=new Date();
+  const payload={
+    app:APP_ID,
+    version:DATA_VERSION,
+    exportedAt:now.toISOString(),
+    stages:state.stages
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='用户真实需求分析模型-备份-'+fileStamp(now)+'.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+const importFile=document.getElementById('importFile');
+document.getElementById('importBtn').addEventListener('click',()=>importFile.click());
+importFile.addEventListener('change',()=>{
+  const file=importFile.files&&importFile.files[0];
+  importFile.value='';
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(String(reader.result||''));
+      const imported=normalizeState(parsed);
+      const count=imported.stages.reduce((sum,stage)=>sum+stage.questions.length,0);
+      if(!window.confirm('导入后将用备份内容（共 '+count+' 个问题）覆盖当前的所有修改，确定继续吗？')) return;
+      state=imported;
+      openIds.clear();
+      stageOpen[0]=stageOpen[1]=stageOpen[2]=true;
+      justAddedId=null;
+      persist();
+      render();
+    }catch(err){
+      window.alert('导入失败：'+(err&&err.message?err.message:'文件不是有效的备份 JSON'));
+    }
+  };
+  reader.onerror=()=>window.alert('读取文件失败，请重试');
+  reader.readAsText(file);
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!window.confirm('确定恢复为原始默认内容吗？\n你当前的所有编辑、新增和删除都会被清除（建议先导出备份）。')) return;
+  state=cloneDefaults();
+  openIds.clear();
+  stageOpen[0]=stageOpen[1]=stageOpen[2]=true;
+  justAddedId=null;
+  try{localStorage.removeItem(STORAGE_KEY);}catch(err){}
+  render();
+});
+
+/* ---------- 展开 / 收起全部、打印兼容 ---------- */
+document.getElementById('expandAll').addEventListener('click',()=>setAllOpen(true));
+document.getElementById('collapseAll').addEventListener('click',()=>setAllOpen(false));
+let printStageState=null;
+window.addEventListener('beforeprint',()=>{
+  const detailsEls=Array.from(document.querySelectorAll('#stages details'));
+  printStageState=detailsEls.map(d=>d.open);
+  detailsEls.forEach(d=>{d.open=true;});
+});
+window.addEventListener('afterprint',()=>{
+  if(!printStageState) return;
+  Array.from(document.querySelectorAll('#stages details')).forEach((d,i)=>{
+    d.open=printStageState[i]!==false;
+  });
+  printStageState=null;
+});
+
+/* ---------- 启动 ---------- */
+render();
 </script></body></html>
